@@ -1,0 +1,308 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador | THE DANI OFICIAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#080B14',
+                        panelBg: '#101523',
+                        borderColor: '#232B42',
+                        accentBlue: '#2563EB',
+                        accentLight: '#3B82F6',
+                        success: '#22C55E',
+                        warning: '#F59E0B',
+                        danger: '#EF4444',
+                        textWhite: '#F1F5F9',
+                        textSoft: '#94A3B8'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body {
+            background-color: #080B14;
+            color: #F1F5F9;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #121A30 0%, #080B14 75%);
+            padding: 1rem;
+        }
+        .panel-card {
+            background: #101523;
+            border: 1px solid #232B42;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        /* Interruptor de estado */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #374151;
+            border-radius: 34px;
+            transition: 0.3s;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px; width: 22px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        input:checked + .slider {
+            background-color: #22C55E;
+        }
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        .estado-texto {
+            font-weight: 600;
+            margin-left: 10px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="max-w-3xl mx-auto">
+    <!-- Encabezado -->
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="text-3xl font-bold text-white">THE DANI OFICIAL</h1>
+            <p class="text-textSoft">Gestión de Enlaces</p>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="window.open('index.html','_blank')" class="bg-accentBlue hover:bg-accentLight px-4 py-2 rounded-lg font-medium transition">
+                <i class="fa fa-eye mr-1"></i> Ver Pública
+            </button>
+            <button class="bg-danger hover:bg-danger/80 px-4 py-2 rounded-lg font-medium transition">
+                <i class="fa fa-sign-out mr-1"></i> Salir
+            </button>
+        </div>
+    </div>
+
+    <!-- Tarjeta Resumen -->
+    <div class="panel-card">
+        <h3 class="text-xl font-semibold mb-4">Resumen</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-bgMain p-4 rounded-lg border border-borderColor">
+                <p class="text-textSoft">Total de Enlaces</p>
+                <p class="text-3xl font-bold text-accentBlue mt-1" id="contadorEnlaces">0</p>
+            </div>
+
+            <!-- 🔘 NUEVA OPCIÓN: Estado Activado / Desactivado -->
+            <div class="bg-bgMain p-4 rounded-lg border border-borderColor flex items-center justify-between">
+                <div>
+                    <p class="text-textSoft">Estado de la Página</p>
+                    <span id="textoEstado" class="estado-texto text-success">Activo</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="switchEstado" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="bg-bgMain p-4 rounded-lg border border-borderColor">
+                <p class="text-textSoft">Acceso</p>
+                <p class="text-xl font-semibold text-accentBlue mt-1">Protegido</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulario Agregar / Editar -->
+    <div class="panel-card">
+        <h3 class="text-xl font-semibold mb-4">Agregar / Editar Enlace</h3>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-textSoft mb-1">Título</label>
+                <input type="text" id="titulo" class="w-full bg-bgMain border border-borderColor rounded-lg p-3 text-white outline-none focus:border-accentBlue" placeholder="Ej: Archivo de Hologramas">
+            </div>
+            <div>
+                <label class="block text-textSoft mb-1">URL de Imagen</label>
+                <input type="text" id="imagen" class="w-full bg-bgMain border border-borderColor rounded-lg p-3 text-white outline-none focus:border-accentBlue" placeholder="https://ejemplo.com/imagen.jpg">
+            </div>
+            <div>
+                <label class="block text-textSoft mb-1">URL del Enlace</label>
+                <input type="text" id="url" class="w-full bg-bgMain border border-borderColor rounded-lg p-3 text-white outline-none focus:border-accentBlue" placeholder="https://enlace-de-descarga.com">
+            </div>
+            <div>
+                <label class="block text-textSoft mb-1">Descripción</label>
+                <textarea id="descripcion" rows="3" class="w-full bg-bgMain border border-borderColor rounded-lg p-3 text-white outline-none focus:border-accentBlue" placeholder="Breve explicación..."></textarea>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="guardarEnlace()" class="bg-success hover:bg-success/80 px-5 py-2.5 rounded-lg font-medium transition w-full">
+                    <i class="fa fa-save mr-2"></i> Guardar Enlace
+                </button>
+                <button onclick="limpiarFormulario()" class="bg-warning hover:bg-warning/80 px-5 py-2.5 rounded-lg font-medium transition w-full">
+                    <i class="fa fa-refresh mr-2"></i> Limpiar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de Enlaces -->
+    <div class="panel-card">
+        <h3 class="text-xl font-semibold mb-4">Enlaces Guardados</h3>
+        <div id="listaEnlaces" class="space-y-3">
+            <p class="text-textSoft text-center py-6">No hay enlaces agregados todavía</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cargar estado guardado
+    const switchEstado = document.getElementById('switchEstado');
+    const textoEstado = document.getElementById('textoEstado');
+
+    function cargarEstado() {
+        const estadoGuardado = localStorage.getItem("estadoPagina") || "activo";
+        if (estadoGuardado === "activo") {
+            switchEstado.checked = true;
+            textoEstado.textContent = "Activo";
+            textoEstado.classList.remove("text-danger");
+            textoEstado.classList.add("text-success");
+        } else {
+            switchEstado.checked = false;
+            textoEstado.textContent = "Desactivado";
+            textoEstado.classList.remove("text-success");
+            textoEstado.classList.add("text-danger");
+        }
+    }
+
+    // Cambiar estado al activar/desactivar
+    switchEstado.addEventListener('change', () => {
+        if (switchEstado.checked) {
+            localStorage.setItem("estadoPagina", "activo");
+            textoEstado.textContent = "Activo";
+            textoEstado.classList.remove("text-danger");
+            textoEstado.classList.add("text-success");
+        } else {
+            localStorage.setItem("estadoPagina", "desactivado");
+            textoEstado.textContent = "Desactivado";
+            textoEstado.classList.remove("text-success");
+            textoEstado.classList.add("text-danger");
+        }
+    });
+
+    // Funciones de gestión de enlaces
+    function actualizarContador() {
+        const enlaces = JSON.parse(localStorage.getItem("enlaces")) || [];
+        document.getElementById("contadorEnlaces").textContent = enlaces.length;
+    }
+
+    function guardarEnlace() {
+        const titulo = document.getElementById("titulo").value.trim();
+        const imagen = document.getElementById("imagen").value.trim();
+        const url = document.getElementById("url").value.trim();
+        const descripcion = document.getElementById("descripcion").value.trim();
+
+        if (!titulo || !url) {
+            alert("El Título y la URL son obligatorios");
+            return;
+        }
+
+        const enlaces = JSON.parse(localStorage.getItem("enlaces")) || [];
+        enlaces.push({ titulo, imagen, url, descripcion });
+        localStorage.setItem("enlaces", JSON.stringify(enlaces));
+
+        limpiarFormulario();
+        actualizarContador();
+        mostrarEnlaces();
+        alert("✅ Enlace guardado correctamente");
+    }
+
+    function limpiarFormulario() {
+        document.getElementById("titulo").value = "";
+        document.getElementById("imagen").value = "";
+        document.getElementById("url").value = "";
+        document.getElementById("descripcion").value = "";
+    }
+
+    function mostrarEnlaces() {
+        const enlaces = JSON.parse(localStorage.getItem("enlaces")) || [];
+        const contenedor = document.getElementById("listaEnlaces");
+        contenedor.innerHTML = "";
+
+        if (enlaces.length === 0) {
+            contenedor.innerHTML = `<p class="text-textSoft text-center py-6">No hay enlaces agregados todavía</p>`;
+            return;
+        }
+
+        enlaces.forEach((enlace, i) => {
+            const item = document.createElement("div");
+            item.className = "bg-bgMain p-3 rounded-lg border border-borderColor flex justify-between items-center";
+            item.innerHTML = `
+                <div>
+                    <h4 class="font-medium text-white">${enlace.titulo}</h4>
+                    <p class="text-xs text-textSoft truncate max-w-[250px]">${enlace.url}</p>
+                </div>
+                <button onclick="eliminarEnlace(${i})" class="text-danger hover:text-danger/80 text-xl">
+                    <i class="fa fa-trash"></i>
+                </button>
+            `;
+            contenedor.appendChild(item);
+        });
+    }
+
+    function eliminarEnlace(indice) {
+        if (!confirm("¿Eliminar este enlace?")) return;
+        const enlaces = JSON.parse(localStorage.getItem("enlaces")) || [];
+        enlaces.splice(indice, 1);
+        localStorage.setItem("enlaces", JSON.stringify(enlaces));
+        actualizarContador();
+        mostrarEnlaces();
+    }
+
+    // Cargar todo al inicio
+    window.onload = () => {
+        cargarEstado();
+        actualizarContador();
+        mostrarEnlaces();
+    };
+</script>
+
+</body>
+</html>
+<script>// Solo mostrar contenido si la página está activa
+function cargarEnlacesPublicos() {
+    const estado = localStorage.getItem("estadoPagina") || "activo";
+    if (estado === "desactivado") {
+        document.getElementById("contenedorEnlaces").innerHTML = `
+            <div class="text-center py-20">
+                <i class="fa fa-ban fa-4x text-danger mb-5"></i>
+                <h2 class="text-2xl font-bold text-white mb-2">Página en mantenimiento</h2>
+                <p class="text-textSoft">El contenido no está disponible en este momento. Vuelve más tarde.</p>
+            </div>
+        `;
+        return;
+    }
+
+    // --- aquí sigue el resto del código que ya tenías para cargar enlaces ---
+}
+</script>
